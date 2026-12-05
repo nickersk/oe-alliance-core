@@ -38,9 +38,10 @@ BB_STRICT_CHECKSUM = "ignore"
 def dmxcsa_module_released(url, d):
     import http.client
     import urllib.request
+    import bb.fetch
     req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "bitbake/%s" % bb.__version__})
     try:
-        with bb.utils.environment(**bb.fetch2.get_fetcher_environment(d)):
+        with bb.utils.environment(**bb.fetch.get_fetcher_environment(d)):
             with urllib.request.urlopen(req, timeout=100):
                 return True
     except (OSError, ValueError, http.client.HTTPException):
@@ -49,9 +50,10 @@ def dmxcsa_module_released(url, d):
 # A release may lack the module of a box, a new one or one with a new kernel.
 # That must not break the build of the box: warn and leave the packages empty.
 python do_fetch:prepend() {
+    import bb.fetch
     uri = dmxcsa_module_src(d)
     url = uri.split(";")[0].strip()
-    found = os.path.exists(bb.fetch2.Fetch([uri], d).localpath(uri))
+    found = os.path.exists(bb.fetch.Fetch([uri], d).localpath(uri))
     if not found and d.getVar("BB_NO_NETWORK") != "1":
         found = dmxcsa_module_released(url, d)
     if found:
@@ -61,8 +63,9 @@ python do_fetch:prepend() {
 }
 
 python do_unpack:prepend() {
+    import bb.fetch
     uri = dmxcsa_module_src(d)
-    if os.path.exists(bb.fetch2.Fetch([uri], d).localpath(uri)):
+    if os.path.exists(bb.fetch.Fetch([uri], d).localpath(uri)):
         d.appendVar("SRC_URI", uri)
 }
 
