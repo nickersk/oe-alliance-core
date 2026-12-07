@@ -3,6 +3,8 @@ From: Captain <captain.onboard@web.de>
 Date: Wed, 17 Jan 2024 10:43:40 +0100
 Subject: [PATCH] distutils are outdated use setuptools
 
+Upstream-Status: Inappropriate [oe-specific]
+
 ---
  setup.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
