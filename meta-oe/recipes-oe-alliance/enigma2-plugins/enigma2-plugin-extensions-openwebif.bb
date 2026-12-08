@@ -44,6 +44,8 @@ do_install:append() {
 	install -d ${D}${PLUGINPATH}
 	cp -r ${S}/plugin/* ${D}${PLUGINPATH}
 	chmod a+rX ${D}${PLUGINPATH}
+	# drop the build path cheetah embeds in the generated sources
+	find ${D}${PLUGINPATH} -name "*.py" -exec sed -i '/^__CHEETAH_src__ = /d' {} +
 }
 
 require conf/python/python3-compileall.inc

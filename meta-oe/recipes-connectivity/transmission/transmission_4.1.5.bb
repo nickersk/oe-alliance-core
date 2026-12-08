@@ -12,6 +12,7 @@ SRC_URI = "gitsm://github.com/transmission/transmission;protocol=https;branch=4.
         file://init \
         file://service \
         file://config \
+        file://0001-psl-make-dafsa-do-not-embed-the-full-input-path.patch \
 "
 
 INITSCRIPT_NAME = "transmission-daemon"
