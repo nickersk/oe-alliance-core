@@ -14,3 +14,6 @@ UPX_ARGS += "--lzma"
 
 # Allow downloads during compile
 do_compile[network] = "1"
+
+# The -s linker flag above strips the binary on purpose
+INSANE_SKIP:${PN} += "already-stripped"
