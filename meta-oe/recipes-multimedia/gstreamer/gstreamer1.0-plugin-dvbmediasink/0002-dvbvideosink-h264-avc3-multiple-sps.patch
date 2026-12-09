@@ -1,3 +1,5 @@
+Upstream-Status: Inappropriate [oe-specific]
+
 --- a/gstdvbvideosink.c	2026-10-25 21:52:00.466665129 +0000
 +++ b/gstdvbvideosink.c	2026-11-02 21:40:21.928209764 +0000
 @@ -1484,12 +1484,13 @@
