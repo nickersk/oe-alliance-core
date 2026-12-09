@@ -1,3 +1,5 @@
+Upstream-Status: Inappropriate [oe-specific]
+
 --- a/libavformat/rtsp.c
 +++ b/libavformat/rtsp.c
 @@ -2661,6 +2661,8 @@ static int sdp_read_header(AVFormatContext *s)
