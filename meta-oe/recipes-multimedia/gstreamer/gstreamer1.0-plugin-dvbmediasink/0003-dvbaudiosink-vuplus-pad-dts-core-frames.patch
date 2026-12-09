@@ -1,3 +1,5 @@
+Upstream-Status: Inappropriate [oe-specific]
+
 diff --git a/dtsframe.h b/dtsframe.h
 index d1eca3d..90f32f5 100644
 --- a/dtsframe.h
