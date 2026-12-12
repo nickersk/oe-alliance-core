@@ -1,0 +1,35 @@
+natpmp: Fall back to random() on Linux where arc4random_uniform() is missing
+
+Commit 349e0953 ("natpmp: use a high-numbered external port if the
+suggested one is zero") calls arc4random_uniform(), which is not part of
+POSIX and is not available everywhere:
+
+- musl does not provide it at all;
+- glibc only provides it since 2.36, and this layer patches glibc to
+  remove the arc4random implementation (0006-PATCH-remove-arc4random-
+  implementation.patch) for old-kernel support.
+
+Use random(), which miniupnpd already seeds with srandom() at startup,
+on Linux, and keep arc4random_uniform() elsewhere. This supersedes the
+meta-openembedded patch that only handled non-glibc Linux.
+
+Upstream-Status: Pending
+Signed-off-by: NickerSK <nickersk@gmail.com>
+
+--- a/natpmp.c
++++ b/natpmp.c
+@@ -355,7 +355,14 @@
+ 					 * then it should set the Suggested External Port to zero,
+ 					 * which indicates to the gateway that it should allocate
+ 					 * a high-numbered port of its choosing. */
++#ifdef __linux__
++					/* musl does not provide arc4random_uniform(), and glibc
++					 * can be built without the arc4random family. random()
++					 * is seeded with srandom() at startup. */
++					eport = 49152 + (unsigned short)(random() % 16384);
++#else
+ 					eport = 49152 + arc4random_uniform(16384);
++#endif
+ 				}
+ 				while(resp[3] == 0) {
+ 					if(eport_first == 0) { /* first time in loop */
