@@ -19,7 +19,7 @@ CFLAGS += "-std=gnu17 -Wno-error=format-security"
 
 EXTRA_OEMAKE = "'CC=${CC}' 'RANLIB=${RANLIB}' 'AR=${AR}' 'CFLAGS=${CFLAGS} -Wno-implicit-function-declaration -I${S}/include -I${S}/ubi-utils/include -I${S}/busybox/include -I=${includedir}/glib-2.0 -I=/usr/lib/glib-2.0/include -I=${includedir}/c++ -I=${includedir}/openssl -I=${includedir}/c++/mipsel-oe-linux -DWITHOUT_XATTR -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE' 'BUILDDIR=${S}'"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 do_install() {
     install -d ${D}/usr/bin

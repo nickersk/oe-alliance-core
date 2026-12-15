@@ -25,7 +25,7 @@ inherit module
 do_compile() {
 }
 
-do_populate_sysroot[noexec] = "1"
+do_populate_sysroot[noexec] = True
 
 do_install() {
     install -d ${D}/lib/modules/${KV}/extra

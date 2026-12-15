@@ -50,8 +50,8 @@ RUST_PREBUILT_STAGE = "${datadir}/rust-prebuilt"
 
 inherit native
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install () {
     install -d ${D}${RUST_PREBUILT_STAGE}

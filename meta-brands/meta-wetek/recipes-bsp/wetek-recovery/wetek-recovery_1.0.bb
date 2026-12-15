@@ -23,7 +23,7 @@ S = "${UNPACKDIR}/orm"
 
 DEPENDS = "gettext-native"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 do_compile() {
     install -m 0644 ${UNPACKDIR}/wetek-ui.c ${S}/src/wetek-ui.c
