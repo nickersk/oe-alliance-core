@@ -96,7 +96,7 @@ rm -rf /usr/script/Oscam-pcscd-latest_cam.sh > /dev/null 2>&1
 exit 0
 }
 
-do_prepare_recipe_sysroot[noexec] = "1"
+do_prepare_recipe_sysroot[noexec] = True
 INHIBIT_PACKAGE_STRIP = "1"
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 deltask do_populate_sysroot

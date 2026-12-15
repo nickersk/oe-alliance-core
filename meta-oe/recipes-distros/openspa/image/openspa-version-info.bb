@@ -28,7 +28,7 @@ S = "${UNPACKDIR}"
 
 PACKAGES = "${PN}"
 
-do_install[nostamp] = "1"
+do_install[nostamp] = True
 
 do_install() {
     install -d ${D}${sysconfdir}

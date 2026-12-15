@@ -13,8 +13,8 @@ SRCREV = "90261ae2934329f6ca84dd6c72d10d0777bf4b0e"
 SRC_URI = "git://github.com/LibreELEC/dvb-firmware.git;protocol=https;branch=master"
 S = "${UNPACKDIR}/${BP}"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install() {
     install -d ${D}${nonarch_base_libdir}/firmware

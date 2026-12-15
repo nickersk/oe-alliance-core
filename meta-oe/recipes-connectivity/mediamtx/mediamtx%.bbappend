@@ -14,7 +14,7 @@ export CGO_ENABLED = "0"
 UPX_ARGS += "--lzma"
 
 # Allow downloads during compile
-do_compile[network] = "1"
+do_compile[network] = True
 
 # The -s linker flag above strips the binary on purpose
 INSANE_SKIP:${PN} += "already-stripped"

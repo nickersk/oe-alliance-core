@@ -11,7 +11,7 @@ PV = "${IMAGE_VERSION}+git"
 PKGV = "${IMAGE_VERSION}+git${GITPKGV}"
 PR = "r3-${MACHINEBUILD}"
 
-do_configure[nostamp] = "1"
+do_configure[nostamp] = True
 
 SRC_URI = "git://github.com/oe-alliance/remotes;protocol=https;branch=master"
 

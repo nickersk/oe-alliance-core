@@ -16,7 +16,7 @@ S = "${UNPACKDIR}"
 
 # The driver is a set of binary libraries to install
 # there's nothing to configure or compile
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 do_package_qa() {
 }

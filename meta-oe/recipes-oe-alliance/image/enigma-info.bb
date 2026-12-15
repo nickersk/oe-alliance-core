@@ -34,7 +34,7 @@ INFOFILE = "${libdir}/enigma.info"
 RUST_VER = "${@d.getVar('RUSTVERSION').replace('%', '')}"
 UPX_VER = "${@d.getVar('PREFERRED_VERSION_upx').replace('%', '')}"
 
-do_install[nostamp] = "1"
+do_install[nostamp] = True
 
 do_install() {
     if [ "${MACHINE}" = "vusolo4k" -o "${MACHINE}" = "vusolo2" -o "${MACHINE}" = "vusolose" -o "${MACHINE}" = "vuduo2" -o "${MACHINE}" = "vuuno4k" -o "${MACHINE}" = "vuuno4kse" -o "${MACHINE}" = "vuultimo4k" -o "${MACHINE}" = "vuzero4k" -o "${MACHINE}" = "vuduo4k" -o "${MACHINE}" = "vuduo4kse" ]; then

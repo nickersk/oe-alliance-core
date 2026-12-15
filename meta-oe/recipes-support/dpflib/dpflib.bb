@@ -31,7 +31,7 @@ EXTRA_OECONF = " \
         DEVLIB=${S} \
 "
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 do_compile:prepend() {
     export BUILD_SYS=${BUILD_SYS}
