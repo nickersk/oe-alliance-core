@@ -63,7 +63,7 @@ do_install () {
 
 SYSROOT_DIRS += "${RUST_PREBUILT_STAGE}"
 
-INHIBIT_SYSROOT_STRIP = "1"
+INHIBIT_SYSROOT_STRIP = True
 
 # Upstream binaries: stripped already, and not built by us.
 INSANE_SKIP:${PN} += "already-stripped arch staticdev ldflags textrel file-rdeps"
