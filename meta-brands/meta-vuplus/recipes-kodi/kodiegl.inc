@@ -25,7 +25,7 @@ do_package_qa() {
 }
 
 INSANE_SKIP:${PN} += "already-stripped"
-INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_STRIP = True
 
 FILES:${PN} = "${libdir} ${bindir}"
 FILES:${PN}-dev = "${includedir}"

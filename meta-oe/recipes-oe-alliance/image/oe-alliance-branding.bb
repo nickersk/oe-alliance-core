@@ -14,7 +14,7 @@ PKGV = "${IMAGE_VERSION}+git${GITPKGV}"
 PR = "${@bb.utils.contains_any("DISTRO_NAME", "openvix openhdf", "${IMAGE_BUILD}-${MACHINEBUILD}" , "r${DATE}-${MACHINEBUILD}", d)}"
 PR:openatv = "r4-${MACHINEBUILD}"
 
-SSTATE_SKIP_CREATION = "1"
+SSTATE_SKIP_CREATION = True
 
 BRANCH = "master"
 

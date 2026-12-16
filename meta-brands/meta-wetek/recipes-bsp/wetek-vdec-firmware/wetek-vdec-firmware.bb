@@ -6,7 +6,7 @@ NO_GENERIC_LICENSE[Amlogic] = "LICENSE"
 
 COMPATIBLE_MACHINE = "^wetekplay2$"
 PACKAGE_ARCH = "${MACHINE_ARCH}"
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 # The amrisc branch carries the same blobs as the commit LibreELEC packages
 # (d77a42f, reachable from no branch) for the files installed here.

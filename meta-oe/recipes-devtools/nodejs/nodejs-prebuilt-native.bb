@@ -37,7 +37,7 @@ do_install () {
     cp -a ${S}/include/. ${D}${includedir}/
 }
 
-INHIBIT_SYSROOT_STRIP = "1"
+INHIBIT_SYSROOT_STRIP = True
 
 # Upstream binaries: stripped already, and not built by us.
 INSANE_SKIP:${PN} += "already-stripped arch staticdev ldflags textrel file-rdeps"

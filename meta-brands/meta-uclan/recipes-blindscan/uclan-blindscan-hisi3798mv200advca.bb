@@ -29,8 +29,8 @@ SRC_URI[md5sum] = "7b88c8c99594f3639a59922ade418d51"
 SRC_URI[sha256sum] = "b577b91bc9bb9f079c1bef118988f543805d87647405ad78032ef9a97d570528"
 
 do_prepare_recipe_sysroot[noexec] = True
-INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_STRIP = True
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 do_compile[noexec] = True
 deltask do_populate_sysroot
 

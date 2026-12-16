@@ -15,7 +15,7 @@ deltask source_date_epoch
 RCONFLICTS:${PN} = "enigma-kernel-module"
 RREPLACES:${PN} = "enigma-kernel-module"
 
-SSTATE_SKIP_CREATION = "1"
+SSTATE_SKIP_CREATION = True
 
 PACKAGE_ARCH = "${MACHINEBUILD}"
 PV = "${IMAGE_VERSION}"

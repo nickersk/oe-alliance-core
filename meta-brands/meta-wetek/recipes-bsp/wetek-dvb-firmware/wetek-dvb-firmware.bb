@@ -7,7 +7,7 @@ NO_GENERIC_LICENSE[LicenseRef-Proprietary] = "README.md"
 
 COMPATIBLE_MACHINE = "^wetekplay2$"
 PACKAGE_ARCH = "${MACHINE_ARCH}"
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 SRCREV = "90261ae2934329f6ca84dd6c72d10d0777bf4b0e"
 SRC_URI = "git://github.com/LibreELEC/dvb-firmware.git;protocol=https;branch=master"
