@@ -8,7 +8,7 @@ PV = "${IMAGE_VERSION}"
 PR = "${BUILD_VERSION}"
 SRCREV = "${AUTOREV}"
 
-SSTATE_SKIP_CREATION = "1"
+SSTATE_SKIP_CREATION = True
 
 SRC_URI = "git://github.com/oe-alliance/enigma2-kernel-module.git;protocol=https;branch=master"
 

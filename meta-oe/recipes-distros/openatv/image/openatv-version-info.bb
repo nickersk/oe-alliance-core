@@ -17,7 +17,7 @@ PR = "${BUILD_VERSION}"
 BUILD_VERSION[vardepsexclude] += "DATE"
 PACKAGE_ARCH = "${MACHINEBUILD}"
 
-SSTATE_SKIP_CREATION = "1"
+SSTATE_SKIP_CREATION = True
 
 URL = "http://www.opena.tv"
 

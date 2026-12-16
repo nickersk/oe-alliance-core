@@ -12,8 +12,8 @@ SRC_URI = "https://source.mynonpublic.com/zgemma/zgemma-libs-${HICHIPSET}-${SRCD
 
 S = "${UNPACKDIR}"
 
-INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_STRIP = True
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 do_configure[noexec] = True
 do_compile[noexec] = True
 
