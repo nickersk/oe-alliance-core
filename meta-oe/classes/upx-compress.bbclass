@@ -2,8 +2,11 @@ DEPENDS:append:class-target = " upx-native"
 
 UPX_ARGS ?= "--best"
 
-# Ensure sstate separates packages when upx version differs
-do_upx[vardeps] += "PREFERRED_VERSION_upx-native"
+# Do not hash PREFERRED_VERSION_upx-native here: it is a lazy expression whose
+# expansion depends on the parse context (raw expression versus the mipsarch
+# override), which makes the signature unstable and triggers taskhash
+# mismatches. The upx version already reaches this task's hash through the
+# upx-native dependency and do_prepare_recipe_sysroot.
 
 do_upx() {
     echo "UPX - Binary compression"
