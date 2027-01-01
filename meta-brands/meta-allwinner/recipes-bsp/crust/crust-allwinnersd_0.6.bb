@@ -49,7 +49,7 @@ OR1K_PREFIX = "${UNPACKDIR}/or1k/${OR1K_TOOLCHAIN}/bin/or1k-buildroot-linux-musl
 EXTRA_OEMAKE = 'CROSS_COMPILE=${OR1K_PREFIX} BUILDCC="${BUILD_CC}" BUILDAR="${BUILD_AR}" \
     LEX=flex YACC=bison V=1'
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 do_compile[cleandirs] = "${B}"
 
 # Kconfig keeps .config in the folder make runs in: one copy of the source per profile.

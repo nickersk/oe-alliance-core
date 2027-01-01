@@ -20,7 +20,7 @@ S = "${UNPACKDIR}/${BP}"
 
 inherit python3native
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 # AVS+ (aec_enable) needs the software AEC path, which on GX only the
 # single-instance AVS firmware supports; it is shipped inside the package only.

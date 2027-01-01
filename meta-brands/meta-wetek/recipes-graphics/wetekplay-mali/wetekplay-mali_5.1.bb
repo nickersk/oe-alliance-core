@@ -26,8 +26,8 @@ SRC_URI[lib.sha256sum] = "${LIB_SHA256}"
 SRC_URI[headers.sha256sum] = "9468dad254ef7b2486f738f594c5a78fbb1926a6661923ae10054d9960978ec7"
 S = "${UNPACKDIR}"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install() {
     install -d ${D}${includedir} ${D}${libdir}/pkgconfig ${D}${sysconfdir}/udev/rules.d

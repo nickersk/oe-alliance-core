@@ -60,7 +60,7 @@ LD[unexport] = "1"
 EXTRA_OEMAKE = "CROSS_COMPILE=${TARGET_PREFIX} OC=${TARGET_PREFIX}objcopy OD=${TARGET_PREFIX}objdump \
     DEBUG=0 V=1 BUILD_BASE=${B}"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 do_compile[cleandirs] = "${B}"
 
 do_compile() {
